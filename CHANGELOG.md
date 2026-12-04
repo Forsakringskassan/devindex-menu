@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## [2.3.22](https://github.com/Forsakringskassan/devindex-menu/compare/v2.3.21...v2.3.22) (2026-12-04)
+
+### Bug Fixes
+
+* **deps:** update dependency @fkui/logic to v6.66.1 ([32b116d](https://github.com/Forsakringskassan/devindex-menu/commit/32b116d7e5e19f9f36d9f30c2bd3889306204bd1))
+
 ## [2.3.21](https://github.com/Forsakringskassan/devindex-menu/compare/v2.3.20...v2.3.21) (2026-11-27)
 
 ### Bug Fixes
