@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion -- disable */
-import { ElementIdService } from "@fkui/logic";
 import { type TextSettings, ONE_MONTH_IN_SECONDS } from "../menu";
 
 const template = `
@@ -20,7 +19,7 @@ function createElement(setting: TextSettings): DocumentFragment {
     const description = clone.querySelector("span")!;
     const input = clone.querySelector("input")!;
 
-    const id = ElementIdService.generateElementId();
+    const id = `devindex-menu-${crypto.randomUUID()}`;
 
     input.name = setting.key;
     input.id = id;
