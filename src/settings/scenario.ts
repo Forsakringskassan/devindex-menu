@@ -1,6 +1,4 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion -- disable */
-import { deleteCookie, setCookie } from "@fkui/logic";
-
 import { type ScenarioSetting, ONE_MONTH_IN_SECONDS } from "../menu";
 
 const template = `
@@ -30,15 +28,16 @@ function createElement(setting: ScenarioSetting): DocumentFragment {
 
     button.id = setting.key;
 
-    button.addEventListener("click", () => {
+    button.addEventListener("click", async () => {
         for (const [key, value] of Object.entries(setting.cookies)) {
             if (value === undefined) {
-                deleteCookie(key);
+                await cookieStore.delete({ name: key, path: "/" });
             } else {
-                setCookie({
+                await cookieStore.set({
                     name: key,
-                    value,
-                    timeLimitSeconds: ONE_MONTH_IN_SECONDS,
+                    value: encodeURIComponent(value),
+                    path: "/",
+                    expires: Date.now() + ONE_MONTH_IN_SECONDS * 1000,
                 });
             }
         }

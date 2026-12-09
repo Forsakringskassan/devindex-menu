@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion -- disable */
-import { ElementIdService, findCookie, setCookie } from "@fkui/logic";
-
+import { ElementIdService } from "@fkui/logic";
 import { type TextSettings, ONE_MONTH_IN_SECONDS } from "../menu";
 
 const template = `
@@ -24,14 +23,20 @@ function createElement(setting: TextSettings): DocumentFragment {
     const id = ElementIdService.generateElementId();
 
     input.name = setting.key;
-    input.value = findCookie(input.name) ?? "";
     input.id = id;
+    input.dataset.loading = "";
+
+    void cookieStore.get(input.name).then((cookie) => {
+        input.value = cookie?.value ? decodeURIComponent(cookie.value) : "";
+        delete input.dataset.loading;
+    });
 
     input.addEventListener("input", () => {
-        setCookie({
+        void cookieStore.set({
             name: input.name,
-            value: input.value,
-            timeLimitSeconds: ONE_MONTH_IN_SECONDS,
+            value: encodeURIComponent(input.value),
+            path: "/",
+            expires: Date.now() + ONE_MONTH_IN_SECONDS * 1000,
         });
     });
 

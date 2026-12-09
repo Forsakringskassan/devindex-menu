@@ -116,4 +116,9 @@ $BACKGROUND_COLOR: #333;
         margin-bottom: 1rem;
         width: 100%;
     }
+
+    /* hidden until the saved value has been read from the cookie */
+    [data-loading] {
+        visibility: hidden;
+    }
 }
