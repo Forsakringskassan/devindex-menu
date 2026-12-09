@@ -91,7 +91,7 @@ function generateOptionMarkupForSelect(setting: SelectSettings): string {
     const execOnChange = setting.execOnChange
         ? ` data-exec-on-change="${setting.execOnChange}"`
         : "";
-    let markup = `<label for="${setting.key}" class="label">${setting.title}</label>${description}<select id="${setting.key}" data-sessionStorage="${setting.sessionStorage}" data-reload="${reload}" ${execOnChange} name="${setting.key}" tabindex="-1">`;
+    let markup = `<label for="${setting.key}" class="label">${setting.title}</label>${description}<select id="${setting.key}" data-sessionStorage="${setting.sessionStorage}" data-reload="${reload}" ${execOnChange} name="${setting.key}" tabindex="-1" data-loading>`;
     for (const option of setting.options) {
         const stateJson =
             typeof option.value === "string"
@@ -211,6 +211,27 @@ async function entryFromMock(mock: Mock): Promise<Settings> {
     };
 }
 
+/**
+ * Restore sessionStorage for select settings with `sessionStorage` enabled
+ * from the value stored in the cookie.
+ *
+ * @param settings - All settings.
+ */
+async function restoreSessionStorage(settings: Settings[]): Promise<void> {
+    const sessionSettings = settings.filter((it): it is SelectSettings => {
+        const isSelect = it.type === undefined || it.type === "select";
+        return isSelect && Boolean(it.sessionStorage);
+    });
+    await Promise.all(
+        sessionSettings.map(async (setting) => {
+            const cookie = await cookieStore.get(setting.key);
+            if (cookie?.value) {
+                sessionStorage.setItem(setting.key, atob(cookie.value));
+            }
+        }),
+    );
+}
+
 const defaultSetting = {
     type: "select" as const,
 };
@@ -246,6 +267,7 @@ export default async function (
                 : userSettingOrMock;
         }),
     );
+    await restoreSessionStorage(userSettings);
     for (const userSetting of userSettings) {
         const setting: Settings = { ...defaultSetting, ...userSetting };
         settingsMarkup += generateOptionMarkup(setting);

@@ -1,4 +1,4 @@
-/* global document, window, location */
+/* global cookieStore, document, window, location */
 import menu from "../menu.ts";
 
 /* eslint-disable-next-line unicorn/no-global-object-property-assignment -- technical debt */
@@ -77,22 +77,23 @@ menu([
     },
 ]);
 
-const getCookies = function () {
-    const pairs = document.cookie.split(";");
-    const cookies = {};
-    for (const pair_ of pairs) {
-        const pair = pair_.split("=");
-        cookies[pair[0].trim()] = unescape(pair.slice(1).join("="));
-    }
-    return cookies;
+const getCookies = async function getCookies() {
+    const cookies = await cookieStore.getAll();
+    return Object.fromEntries(
+        cookies.map(({ name, value }) => [name, decodeURIComponent(value)]),
+    );
 };
 
-const updateCookiesDisplay = () => {
+const updateCookiesDisplay = async () => {
     const cookiesElement = document.querySelector("#cookies");
     if (cookiesElement) {
-        cookiesElement.innerHTML = JSON.stringify(getCookies(), null, 2);
+        cookiesElement.textContent = JSON.stringify(
+            await getCookies(),
+            null,
+            2,
+        );
     }
 };
 
-updateCookiesDisplay();
+void updateCookiesDisplay();
 setInterval(updateCookiesDisplay, 2000);
