@@ -58,9 +58,6 @@
   "release": {
     "extends": "@forsakringskassan/semantic-release-config"
   },
-  "dependencies": {
-    "@fkui/logic": "6.66.1"
-  },
   "devDependencies": {
     "@babel/core": "8.1.5",
     "@babel/preset-env": "8.1.5",
