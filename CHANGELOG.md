@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [2.4.0](https://github.com/Forsakringskassan/devindex-menu/compare/v2.3.22...v2.4.0) (2026-12-11)
+
+### Features
+
+* remove `@fkui/logic` dependency ([55b8728](https://github.com/Forsakringskassan/devindex-menu/commit/55b87287e97ec47130255524cd7c0d2fb9063981))
+* use native `CookieStorage` ([3861f56](https://github.com/Forsakringskassan/devindex-menu/commit/3861f562768abb5e3fdd301dca494b2747bd821b))
+
 ## [2.3.22](https://github.com/Forsakringskassan/devindex-menu/compare/v2.3.21...v2.3.22) (2026-12-04)
 
 ### Bug Fixes
