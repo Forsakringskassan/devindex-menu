@@ -7,7 +7,7 @@ permissions:
 
 jobs:
     call-workflow:
-        uses: Forsakringskassan/.github/.github/workflows/bundle-npm-ci.yaml@1c8b290ebd7bd260f75ccca9841cf9372221e231 # main
+        uses: Forsakringskassan/.github/.github/workflows/bundle-npm-ci.yaml@28e041c5b1e7332e63b70e96dff5600562549468 # main
     cypress-e2e:
         name: Cypress E2E Tests
         runs-on: ubuntu-latest
