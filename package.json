@@ -74,7 +74,7 @@
     "@tsconfig/node22": "22.0.7",
     "@types/node": "22.20.7",
     "@typescript/native": "npm:typescript@7.0.2",
-    "cypress": "16.5.0",
+    "cypress": "16.5.1",
     "cypress-html-validate": "9.2.0",
     "dts-bundle-generator": "10.0.0",
     "esbuild": "0.28.2",
