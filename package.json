@@ -59,7 +59,7 @@
     "extends": "@forsakringskassan/semantic-release-config"
   },
   "devDependencies": {
-    "@babel/core": "8.1.5",
+    "@babel/core": "8.1.7",
     "@babel/preset-env": "8.1.5",
     "@fkui/tsconfig": "7.0.0",
     "@forsakringskassan/apimock-express": "4.4.0",
