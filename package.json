@@ -75,7 +75,7 @@
     "@types/node": "22.20.8",
     "@typescript/native": "npm:typescript@7.0.2",
     "cypress": "16.5.1",
-    "cypress-html-validate": "9.2.0",
+    "cypress-html-validate": "9.2.1",
     "dts-bundle-generator": "10.0.0",
     "esbuild": "0.28.2",
     "esbuild-sass-plugin": "3.7.0",
