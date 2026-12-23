@@ -70,7 +70,7 @@
     "@forsakringskassan/eslint-config-jest": "15.15.5",
     "@forsakringskassan/eslint-config-typescript": "15.15.0",
     "@forsakringskassan/eslint-config-typescript-typeinfo": "15.15.0",
-    "@forsakringskassan/prettier-config": "3.7.18",
+    "@forsakringskassan/prettier-config": "3.7.19",
     "@tsconfig/node22": "22.0.8",
     "@types/node": "22.20.8",
     "@typescript/native": "npm:typescript@7.1.2",
