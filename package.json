@@ -67,7 +67,7 @@
     "@forsakringskassan/eslint-config": "15.15.8",
     "@forsakringskassan/eslint-config-cli": "15.15.8",
     "@forsakringskassan/eslint-config-cypress": "15.15.9",
-    "@forsakringskassan/eslint-config-jest": "15.15.7",
+    "@forsakringskassan/eslint-config-jest": "15.15.11",
     "@forsakringskassan/eslint-config-typescript": "15.15.0",
     "@forsakringskassan/eslint-config-typescript-typeinfo": "15.15.0",
     "@forsakringskassan/prettier-config": "3.7.20",
